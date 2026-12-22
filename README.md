@@ -2,6 +2,10 @@
 
 NEUROGRID is a configurable multi-agent AI execution platform where users can create tasks, configure specialized AI agents, define workflows, and monitor agents collaborating to complete complex tasks.
 
+## Demo Video
+
+- Watch the NEUROGRID demo on YouTube: https://youtu.be/IvFBEQMiZN8
+
 ## Current Milestone Status
 
 **Project Implementation & Live Cloud Integration Complete (Milestone 20D Verified)**
@@ -28,13 +32,14 @@ NEUROGRID is a configurable multi-agent AI execution platform where users can cr
 
 ## Technology Stack
 
-- **Backend:** Python 3.12, FastAPI, Uvicorn, Pydantic Settings *(Implemented)*; Strawberry GraphQL *(Planned)*
-- **Frontend:** Next.js, TypeScript, App Router *(Implemented)*
-- **Infrastructure (Planned, Cloud-Managed — No Docker):**
-  - Neon PostgreSQL
-  - Cloud-managed Apache Kafka
-  - Cloud-managed Redis
-  - Cloud-managed Elasticsearch
+- **Backend:** Python 3.12, FastAPI, Uvicorn, Pydantic Settings, Strawberry GraphQL
+- **Frontend:** Next.js 15, React 19, TypeScript, App Router, `graphql-ws`
+- **Infrastructure (Cloud-Managed — No Docker):**
+  - Neon PostgreSQL (SQLAlchemy 2.x async + Alembic)
+  - Cloud-managed Apache Kafka (`aiokafka`, `SASL_SSL`, transactional outbox)
+  - Cloud-managed Redis (`redis.asyncio`, state/cache/locks/PubSub)
+  - Cloud-managed Elasticsearch (`9.6.0`, full-text + `1536`-dim cosine kNN vector search)
+  - AI Model Providers (`GeminiProvider` and `OpenAICompatibleProvider`)
 
 ---
 
@@ -46,14 +51,17 @@ See [docs/architecture.md](docs/architecture.md) for the full breakdown of imple
 Elastic/ (NEUROGRID repository root)
 ├── backend/
 │   ├── app/
-│   │   ├── api/        # HTTP routes (health check implemented)
-│   │   ├── agents/     # Multi-agent orchestration (planned)
-│   │   ├── core/       # Config, logging, error handling (implemented)
-│   │   ├── graphql/    # Strawberry GraphQL schema (planned)
-│   │   ├── models/     # Neon PostgreSQL models (planned)
-│   │   ├── services/   # Cloud service clients (planned)
-│   │   ├── workers/    # Kafka async workers (planned)
-│   │   └── main.py     # FastAPI entry point (implemented)
+│   │   ├── api/        # HTTP routes (health endpoints)
+│   │   ├── agents/     # AI providers, AgentEngine, tools, EngineAgentExecutor
+│   │   ├── core/       # Config, logging, DB, Kafka, Redis, Elasticsearch
+│   │   ├── events/     # Versioned Kafka event schemas & topics
+│   │   ├── graphql/    # Strawberry GraphQL schema, queries, mutations, subscriptions
+│   │   ├── models/     # Neon PostgreSQL SQLAlchemy models
+│   │   ├── orchestration/ # DAG validator, planner, coordinator, collaboration
+│   │   ├── repositories/  # Async database repositories
+│   │   ├── services/   # Domain, Redis, Elasticsearch, and outbox relay services
+│   │   ├── workers/    # Kafka async workers (relay, orchestrator, agent, retry)
+│   │   └── main.py     # FastAPI entry point
 │   ├── tests/          # Pytest suite (implemented)
 │   └── requirements.txt
 ├── frontend/           # Next.js + TypeScript App Router (implemented)
@@ -100,7 +108,7 @@ npm install
 ### Start Backend (FastAPI + Uvicorn)
 ```powershell
 cd backend
-.\.venv\Scripts\uvicorn.exe app.main:app --reload --host 127.0.0.1 --port 8000
+.\.venv\Scripts\uvicorn.exe app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
 ### Start Frontend (Next.js)
@@ -136,14 +144,5 @@ npm run build
 
 ### Frontend Environment Configuration
 Copy `frontend/.env.example` to `frontend/.env.local` if customizing endpoints (non-secret URLs only; never put `GRAPHQL_ADMIN_API_KEY` or cloud secrets in `NEXT_PUBLIC_` variables):
-- `NEXT_PUBLIC_GRAPHQL_HTTP_URL=http://localhost:8000/graphql`
-- `NEXT_PUBLIC_GRAPHQL_WS_URL=ws://localhost:8000/graphql`
-
----
-
-## Future Milestones
-
-- **Milestone 2:** Neon PostgreSQL & domain models + Strawberry GraphQL foundation
-- **Milestone 3:** Cloud-managed Redis & Kafka event streaming + worker foundation
-- **Milestone 4:** Cloud-managed Elasticsearch findings search & audit history
-- **Milestone 5:** Multi-agent workflow orchestration & live frontend integration
+- `NEXT_PUBLIC_GRAPHQL_HTTP_URL=http://127.0.0.1:8001/graphql`
+- `NEXT_PUBLIC_GRAPHQL_WS_URL=ws://127.0.0.1:8001/graphql`
