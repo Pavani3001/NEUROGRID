@@ -1,0 +1,96 @@
+"""AI agent definitions, schemas, and model provider interfaces."""
+
+from app.agents.capabilities import (
+    BUILTIN_CAPABILITIES,
+    CapabilityRegistry,
+    CapabilitySpec,
+    create_default_capability_registry,
+)
+from app.agents.definition import AgentDefinition, agent_definition_from_model
+from app.agents.engine import AgentEngine
+from app.agents.engine_executor import EngineAgentExecutor
+from app.agents.providers import (
+    BaseLLMProvider,
+    GeminiProvider,
+    OpenAICompatibleProvider,
+    ProviderEmbeddingAdapter,
+    ProviderRegistry,
+    create_default_registry,
+)
+from app.agents.results import (
+    AgentExecutionContext,
+    AgentExecutionError,
+    AgentOutput,
+    AgentResult,
+)
+from app.agents.tools import (
+    BaseTool,
+    CalculatorTool,
+    DuplicateToolError,
+    JsonExtractionTool,
+    TextAnalysisTool,
+    ToolAuthorizationError,
+    ToolDisabledError,
+    ToolExecutionContext,
+    ToolExecutionError,
+    ToolExecutor,
+    ToolRegistry,
+    ToolResult,
+    UnknownToolError,
+    create_default_tool_registry,
+)
+from app.agents.schemas import (
+    LLMMessage,
+    LLMRequest,
+    LLMResponse,
+    ProviderCapabilities,
+    ProviderError,
+    ProviderNotConfiguredError,
+    ProviderResponseError,
+    ProviderTimeoutError,
+    UnknownProviderError,
+)
+
+__all__ = [
+    "BUILTIN_CAPABILITIES",
+    "CapabilitySpec",
+    "CapabilityRegistry",
+    "create_default_capability_registry",
+    "AgentDefinition",
+    "agent_definition_from_model",
+    "AgentEngine",
+    "EngineAgentExecutor",
+    "AgentExecutionContext",
+    "AgentExecutionError",
+    "AgentOutput",
+    "AgentResult",
+    "BaseLLMProvider",
+    "ProviderEmbeddingAdapter",
+    "OpenAICompatibleProvider",
+    "GeminiProvider",
+    "ProviderRegistry",
+    "create_default_registry",
+    "ProviderCapabilities",
+    "LLMMessage",
+    "LLMRequest",
+    "LLMResponse",
+    "ProviderError",
+    "ProviderNotConfiguredError",
+    "ProviderTimeoutError",
+    "ProviderResponseError",
+    "UnknownProviderError",
+    "BaseTool",
+    "ToolRegistry",
+    "ToolExecutor",
+    "ToolExecutionContext",
+    "ToolExecutionError",
+    "ToolResult",
+    "DuplicateToolError",
+    "UnknownToolError",
+    "ToolDisabledError",
+    "ToolAuthorizationError",
+    "TextAnalysisTool",
+    "JsonExtractionTool",
+    "CalculatorTool",
+    "create_default_tool_registry",
+]

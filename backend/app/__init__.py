@@ -1,0 +1,1 @@
+"""NEUROGRID backend application package."""

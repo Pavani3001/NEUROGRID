@@ -1,0 +1,15 @@
+"""Logical Kafka topic names for NEUROGRID."""
+
+TASK_EVENTS_TOPIC = "task.events"
+AGENT_EXECUTIONS_TOPIC = "agent.executions"
+TASK_RESULTS_TOPIC = "task.results"
+EVENTS_RETRY_TOPIC = "events.retry"
+EVENTS_DLQ_TOPIC = "events.dlq"
+
+ALL_LOGICAL_TOPICS = (
+    TASK_EVENTS_TOPIC,
+    AGENT_EXECUTIONS_TOPIC,
+    TASK_RESULTS_TOPIC,
+    EVENTS_RETRY_TOPIC,
+    EVENTS_DLQ_TOPIC,
+)
